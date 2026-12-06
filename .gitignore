@@ -1,0 +1,13 @@
+# Secrets and local settings
+.env
+.idea/
+*.iml
+
+# Build output
+*.exe
+/midterm
+
+# Logs (generated at runtime)
+logs/*.log
+
+.DS_Store

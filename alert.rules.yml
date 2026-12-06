@@ -1,0 +1,19 @@
+groups:
+  - name: go-app-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(requests_errors_total[5m]) > 0.1
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Высокий уровень ошибок"
+          description: "Ошибка на сервисе превышает 10% за последние 5 минут"
+      - alert: HighLatency
+        expr: response_time_ms_avg > 200
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Высокое время отклика"
+          description: "Среднее время ответа превышает 200ms"
